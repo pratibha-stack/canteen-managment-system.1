@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College Canteen | Fresh Food, Fast Service</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <span class="logo">🍽️ College Canteen</span>
+  <div><a href="#menu">Menu</a><a href="#about">About</a><a href="#team">Team</a><a href="#contact">Contact</a>
+  <button class="cartbtn" onclick="toggleCart()">🛒 Cart (<span id="cnt">0</span>)</button></div>
+</nav>
+
+<header class="hero">
+  <h1>Fresh Food. Fast Service.</h1>
+  <p>Order your favourite meals, snacks and drinks online and skip the queue.</p>
+  <a class="btn" href="#menu">Order Now</a>
+</header>
+
+<section id="menu">
+  <h2>Our <span>Menu</span></h2>
+  <div class="chips" id="chips">
+    <button class="chip on" data-c="All">All</button>
+    <button class="chip" data-c="Meals">Meals</button>
+    <button class="chip" data-c="Snacks">Snacks</button>
+    <button class="chip" data-c="Drinks">Drinks</button>
+    <button class="chip" data-c="Veg">Veg only</button>
+    <input id="q" type="search" placeholder="Search food...">
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="about">
+  <h2>About <span>Us</span></h2>
+  <div class="info">
+    <div class="box"><h3>Why choose us</h3>Freshly cooked food every day, affordable prices from ₹10, clear veg and non-veg labels, and UPI, card and cash payments.</div>
+    <div class="box"><h3>Opening hours</h3>
+      <table><tr><td>Mon – Fri</td><td>8:00 AM – 6:00 PM</td></tr>
+      <tr><td>Saturday</td><td>8:00 AM – 2:00 PM</td></tr>
+      <tr><td>Sunday</td><td>Closed</td></tr></table>
+      <small style="color:#6b7280">Busiest time: 12 PM – 2 PM</small></div>
+  </div>
+</section>
+
+<section id="team">
+  <h2>Our <span>Team</span></h2>
+  <div class="info">
+    <div class="box member"><div class="avatar">P</div><h3>Pratibha Patil</h3><p>Group Member</p></div>
+    <div class="box member"><div class="avatar">S</div><h3>Samruddhi Taddeadi</h3><p>Group Member</p></div>
+    <div class="box member"><div class="avatar">Y</div><h3>Your Name</h3><p>Group Member</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact <span>Us</span></h2>
+  <div class="box">📍 Main Building, Ground Floor, College Campus<br>📞 +91 00000 00000<br>✉️ canteen@college.edu</div>
+</section>
+
+<footer>© 2026 College Canteen · Made by Pratibha Patil, Samruddhi Taddeadi and team · EDA + FSD + DBMS project</footer>
+
+<aside id="drawer">
+  <button class="close" onclick="toggleCart()">✕</button>
+  <h3 style="margin:0">Your Order</h3>
+  <ul id="list"></ul>
+  <p id="empty" style="color:#6b7280">Your cart is empty.</p>
+  <div class="total">Total: ₹<span id="total">0</span></div>
+  <input id="name" placeholder="Your name">
+  <select id="pay"><option>UPI</option><option>Cash</option><option>Card</option></select>
+  <button class="primary" onclick="place()">Place Order</button>
+  <div id="done"></div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
