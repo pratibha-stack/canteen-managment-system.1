@@ -1,0 +1,14 @@
+[
+ {
+  "name": "Cancelled",
+  "orders": 3088
+ },
+ {
+  "name": "Completed",
+  "orders": 44911
+ },
+ {
+  "name": "Pending",
+  "orders": 2001
+ }
+]

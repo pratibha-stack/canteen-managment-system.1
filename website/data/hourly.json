@@ -1,0 +1,42 @@
+[
+ {
+  "hour": 8,
+  "orders": 5384
+ },
+ {
+  "hour": 9,
+  "orders": 4801
+ },
+ {
+  "hour": 10,
+  "orders": 3843
+ },
+ {
+  "hour": 11,
+  "orders": 3271
+ },
+ {
+  "hour": 12,
+  "orders": 8276
+ },
+ {
+  "hour": 13,
+  "orders": 8754
+ },
+ {
+  "hour": 14,
+  "orders": 3896
+ },
+ {
+  "hour": 15,
+  "orders": 2394
+ },
+ {
+  "hour": 16,
+  "orders": 2344
+ },
+ {
+  "hour": 17,
+  "orders": 1948
+ }
+]

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database | Canteen Management System</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800" data-page="database">
+<div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+<h1 class="text-3xl font-bold">Database (DBMS)</h1>
+<p class="mt-2">Normalized to 3NF / BCNF. Seven tables, 50,000 orders, 25 menu items and 25 inventory records.</p>
+<h2 class="text-2xl font-bold mt-10 mb-4">ER diagram</h2>
+<div class="bg-white rounded-xl shadow p-4 overflow-x-auto"><pre id="er" class="mermaid"></pre></div>
+<h2 class="text-2xl font-bold mt-10 mb-4">Tables</h2>
+<div class="bg-white rounded-xl shadow p-4 text-sm overflow-x-auto"><table class="w-full text-left">
+<thead class="bg-slate-100"><tr><th class="p-2">Table</th><th class="p-2">Key columns</th><th class="p-2">Purpose</th></tr></thead><tbody>
+<tr class="border-t"><td class="p-2 font-semibold">category</td><td class="p-2">category_id (PK)</td><td class="p-2">Drinks, Meals, Snacks</td></tr>
+<tr class="border-t"><td class="p-2 font-semibold">supplier</td><td class="p-2">supplier_id (PK)</td><td class="p-2">Stock suppliers</td></tr>
+<tr class="border-t"><td class="p-2 font-semibold">payment_mode</td><td class="p-2">payment_mode_id (PK)</td><td class="p-2">Cash, UPI, Card</td></tr>
+<tr class="border-t"><td class="p-2 font-semibold">order_status</td><td class="p-2">status_id (PK)</td><td class="p-2">Completed, Cancelled, Pending</td></tr>
+<tr class="border-t"><td class="p-2 font-semibold">menu</td><td class="p-2">menu_id (PK), category_id (FK)</td><td class="p-2">Items, price, veg/non-veg, availability</td></tr>
+<tr class="border-t"><td class="p-2 font-semibold">inventory</td><td class="p-2">inventory_id (PK), menu_id (FK), supplier_id (FK)</td><td class="p-2">Daily stock, wastage, reorder level, cost</td></tr>
+<tr class="border-t"><td class="p-2 font-semibold">orders</td><td class="p-2">order_id (PK), menu_id, payment_mode_id, status_id (FKs)</td><td class="p-2">50,000 orders; total_amount is a generated column</td></tr>
+</tbody></table></div>
+<h2 class="text-2xl font-bold mt-10 mb-4">Menu</h2>
+<div class="flex gap-3 mb-3"><input id="search" placeholder="Search item..." class="border rounded px-3 py-2 w-full md:w-64"><select id="cat" class="border rounded px-3 py-2"></select></div>
+<div id="menu" class="bg-white rounded-xl shadow p-2"></div>
+<h2 class="text-2xl font-bold mt-10 mb-4">Inventory status (30 Nov 2026)</h2>
+<div id="inv" class="bg-white rounded-xl shadow p-2"></div>
+<h2 class="text-2xl font-bold mt-10 mb-4">SQL queries and results</h2>
+<p class="text-sm mb-3">Click a query to see its SQL and the first rows of its output.</p>
+<div id="queries"></div>
+
+</main>
+<div id="foot"></div>
+<script src="app.js"></script>
+</body></html>

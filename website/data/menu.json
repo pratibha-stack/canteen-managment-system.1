@@ -1,0 +1,202 @@
+[
+ {
+  "menu_id": "M001",
+  "item_name": "Coffee",
+  "category": "Drinks",
+  "price": 20.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M002",
+  "item_name": "Cold Coffee",
+  "category": "Drinks",
+  "price": 40.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M003",
+  "item_name": "Fruit Juice",
+  "category": "Drinks",
+  "price": 45.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M004",
+  "item_name": "Lime Soda",
+  "category": "Drinks",
+  "price": 25.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M005",
+  "item_name": "Soft Drink",
+  "category": "Drinks",
+  "price": 30.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M006",
+  "item_name": "Tea",
+  "category": "Drinks",
+  "price": 10.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M007",
+  "item_name": "Chicken Biryani",
+  "category": "Meals",
+  "price": 110.0,
+  "type": "Non-veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M008",
+  "item_name": "Chole Bhature",
+  "category": "Meals",
+  "price": 70.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M009",
+  "item_name": "Idli (2 pcs)",
+  "category": "Meals",
+  "price": 30.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M010",
+  "item_name": "Masala Dosa",
+  "category": "Meals",
+  "price": 50.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M011",
+  "item_name": "Pav Bhaji",
+  "category": "Meals",
+  "price": 60.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M012",
+  "item_name": "Poha",
+  "category": "Meals",
+  "price": 25.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M013",
+  "item_name": "Upma",
+  "category": "Meals",
+  "price": 25.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M014",
+  "item_name": "Veg Biryani",
+  "category": "Meals",
+  "price": 80.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M015",
+  "item_name": "Veg Fried Rice",
+  "category": "Meals",
+  "price": 70.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M016",
+  "item_name": "Veg Noodles",
+  "category": "Meals",
+  "price": 65.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M017",
+  "item_name": "Veg Thali",
+  "category": "Meals",
+  "price": 90.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M018",
+  "item_name": "French Fries",
+  "category": "Snacks",
+  "price": 40.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M019",
+  "item_name": "Grilled Sandwich",
+  "category": "Snacks",
+  "price": 50.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M020",
+  "item_name": "Gulab Jamun",
+  "category": "Snacks",
+  "price": 30.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M021",
+  "item_name": "Ice Cream",
+  "category": "Snacks",
+  "price": 35.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M022",
+  "item_name": "Samosa",
+  "category": "Snacks",
+  "price": 15.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M023",
+  "item_name": "Vada Pav",
+  "category": "Snacks",
+  "price": 20.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M024",
+  "item_name": "Veg Puff",
+  "category": "Snacks",
+  "price": 25.0,
+  "type": "Veg",
+  "available": "Yes"
+ },
+ {
+  "menu_id": "M025",
+  "item_name": "Veg Sandwich",
+  "category": "Snacks",
+  "price": 35.0,
+  "type": "Veg",
+  "available": "Yes"
+ }
+]

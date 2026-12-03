@@ -1,0 +1,257 @@
+### Q1. Overall KPIs
+total_orders | completed_orders | total_revenue | avg_order_value | avg_rating
+-------------+------------------+---------------+-----------------+-----------
+50000        | 44911            | 2660655.0     | 59.24           | 3.87      
+
+### Q2. Orders by status, with percentage share
+status_name | orders | pct 
+------------+--------+-----
+Completed   | 44911  | 89.8
+Cancelled   | 3088   | 6.2 
+Pending     | 2001   | 4.0 
+
+### Q3. Menu with category (JOIN), vegetarian items only
+menu_id | item_name      | category_name | price
+--------+----------------+---------------+------
+M003    | Fruit Juice    | Drinks        | 45.0 
+M002    | Cold Coffee    | Drinks        | 40.0 
+M005    | Soft Drink     | Drinks        | 30.0 
+M004    | Lime Soda      | Drinks        | 25.0 
+M001    | Coffee         | Drinks        | 20.0 
+M006    | Tea            | Drinks        | 10.0 
+M017    | Veg Thali      | Meals         | 90.0 
+M014    | Veg Biryani    | Meals         | 80.0 
+M008    | Chole Bhature  | Meals         | 70.0 
+M015    | Veg Fried Rice | Meals         | 70.0 
+
+### Q4. Top 10 items by revenue
+item_name        | category_name | units_sold | revenue 
+-----------------+---------------+------------+---------
+Veg Thali        | Meals         | 2188       | 196920.0
+French Fries     | Snacks        | 4553       | 182120.0
+Chicken Biryani  | Meals         | 1635       | 179850.0
+Veg Biryani      | Meals         | 2125       | 170000.0
+Pav Bhaji        | Meals         | 2774       | 166440.0
+Masala Dosa      | Meals         | 3301       | 165050.0
+Chole Bhature    | Meals         | 2223       | 155610.0
+Grilled Sandwich | Snacks        | 2728       | 136400.0
+Veg Fried Rice   | Meals         | 1734       | 121380.0
+Veg Sandwich     | Snacks        | 3239       | 113365.0
+
+### Q5. Category-wise revenue, units and average rating
+category_name | orders | units | revenue   | avg_rating
+--------------+--------+-------+-----------+-----------
+Meals         | 16121  | 24950 | 1458425.0 | 3.88      
+Snacks        | 17388  | 26778 | 783575.0  | 3.86      
+Drinks        | 11402  | 17541 | 418655.0  | 3.87      
+
+### Q6. Monthly revenue
+month   | completed_orders | revenue 
+--------+------------------+---------
+2026-07 | 8636             | 523230.0
+2026-08 | 8468             | 498720.0
+2026-09 | 9115             | 534210.0
+2026-10 | 9335             | 553610.0
+2026-11 | 9357             | 550885.0
+
+### Q7. Peak hours: orders and revenue per hour of the day
+hour | orders | revenue 
+-----+--------+---------
+13   | 8754   | 564405.0
+12   | 8276   | 537320.0
+8    | 5384   | 278670.0
+9    | 4801   | 242325.0
+14   | 3896   | 236635.0
+10   | 3843   | 199550.0
+11   | 3271   | 195290.0
+15   | 2394   | 146830.0
+16   | 2344   | 141655.0
+17   | 1948   | 117975.0
+
+### Q8. Revenue by payment mode
+mode_name | orders | revenue   | avg_bill
+----------+--------+-----------+---------
+UPI       | 24787  | 1468340.0 | 59.24   
+Cash      | 15691  | 928600.0  | 59.18   
+Card      | 4433   | 263715.0  | 59.49   
+
+### Q9. Cancellation rate by category (GROUP BY + conditional aggregation)
+category_name | orders | cancelled | cancel_pct
+--------------+--------+-----------+-----------
+Drinks        | 12705  | 804       | 6.33      
+Snacks        | 19358  | 1212      | 6.26      
+Meals         | 17937  | 1072      | 5.98      
+
+### Q10. Best rated items with at least 100 reviews (HAVING)
+item_name   | reviews | avg_rating
+------------+---------+-----------
+Soft Drink  | 1866    | 3.91      
+Upma        | 1105    | 3.91      
+Veg Noodles | 1067    | 3.9       
+Veg Thali   | 1421    | 3.9       
+Tea         | 3515    | 3.89      
+
+### Q11. Items rated below the overall average rating (subquery)
+item_name        | avg_rating
+-----------------+-----------
+Cold Coffee      | 3.828     
+French Fries     | 3.828     
+Gulab Jamun      | 3.837     
+Ice Cream        | 3.841     
+Lime Soda        | 3.843     
+Veg Fried Rice   | 3.843     
+Veg Biryani      | 3.849     
+Fruit Juice      | 3.859     
+Grilled Sandwich | 3.859     
+Vada Pav         | 3.866     
+Coffee           | 3.869     
+Idli (2 pcs)     | 3.869     
+Masala Dosa      | 3.87      
+
+### Q12. Items that need reordering, with supplier (uses view)
+item_name       | category_name | closing_stock | reorder_level | supplier_name     
+----------------+---------------+---------------+---------------+-------------------
+Poha            | Meals         | 6             | 21            | Annapurna Traders 
+Veg Sandwich    | Snacks        | 8             | 23            | City Bakery       
+Chicken Biryani | Meals         | 9             | 22            | Annapurna Traders 
+French Fries    | Snacks        | 11            | 15            | City Bakery       
+Coffee          | Drinks        | 12            | 15            | Cool Drinks Agency
+Upma            | Meals         | 12            | 24            | Annapurna Traders 
+Samosa          | Snacks        | 12            | 22            | City Bakery       
+Veg Fried Rice  | Meals         | 14            | 15            | Annapurna Traders 
+Masala Dosa     | Meals         | 15            | 22            | Annapurna Traders 
+Pav Bhaji       | Meals         | 16            | 21            | Annapurna Traders 
+Ice Cream       | Snacks        | 20            | 21            | City Bakery       
+Fruit Juice     | Drinks        | 21            | 21            | Cool Drinks Agency
+
+### Q13. Supplier-wise summary of items to reorder
+supplier_name      | items | need_reorder
+-------------------+-------+-------------
+Annapurna Traders  | 11    | 6           
+City Bakery        | 8     | 4           
+Cool Drinks Agency | 6     | 2           
+
+### Q14. Estimated profit per item = (price - unit_cost) x units sold (uses view)
+item_name        | category_name | units_sold | revenue  | est_profit | margin_pct
+-----------------+---------------+------------+----------+------------+-----------
+French Fries     | Snacks        | 4553       | 182120.0 | 98117.15   | 53.9      
+Pav Bhaji        | Meals         | 2774       | 166440.0 | 71208.58   | 42.8      
+Veg Thali        | Meals         | 2188       | 196920.0 | 70913.08   | 36.0      
+Chicken Biryani  | Meals         | 1635       | 179850.0 | 67427.4    | 37.5      
+Grilled Sandwich | Snacks        | 2728       | 136400.0 | 67163.36   | 49.2      
+Chole Bhature    | Meals         | 2223       | 155610.0 | 65934.18   | 42.4      
+Masala Dosa      | Meals         | 3301       | 165050.0 | 61398.6    | 37.2      
+Veg Biryani      | Meals         | 2125       | 170000.0 | 60392.5    | 35.5      
+Veg Sandwich     | Snacks        | 3239       | 113365.0 | 58982.19   | 52.0      
+Veg Noodles      | Meals         | 1608       | 104520.0 | 46841.04   | 44.8      
+
+### Q15. Wastage cost per item (what the canteen lost on the stock-date)
+item_name       | wastage | wastage_cost
+----------------+---------+-------------
+Chicken Biryani | 3       | 206.28      
+Veg Thali       | 3       | 172.77      
+Veg Fried Rice  | 3       | 136.41      
+Masala Dosa     | 3       | 94.2        
+Chole Bhature   | 2       | 80.68       
+Pav Bhaji       | 2       | 68.66       
+Soft Drink      | 3       | 57.75       
+Veg Biryani     | 1       | 51.58       
+Fruit Juice     | 2       | 46.44       
+Gulab Jamun     | 2       | 38.7        
+Upma            | 2       | 31.48       
+Samosa          | 3       | 26.1        
+Coffee          | 2       | 19.66       
+Veg Sandwich    | 1       | 16.79       
+Vada Pav        | 1       | 11.62       
+Tea             | 2       | 11.24       
+
+### Q16. Rank items inside each category by revenue (window function)
+category_name | item_name        | revenue  | rank_in_category
+--------------+------------------+----------+-----------------
+Drinks        | Cold Coffee      | 88600.0  | 1               
+Drinks        | Soft Drink       | 87270.0  | 2               
+Drinks        | Fruit Juice      | 68040.0  | 3               
+Drinks        | Coffee           | 67760.0  | 4               
+Drinks        | Tea              | 53960.0  | 5               
+Drinks        | Lime Soda        | 53025.0  | 6               
+Meals         | Veg Thali        | 196920.0 | 1               
+Meals         | Chicken Biryani  | 179850.0 | 2               
+Meals         | Veg Biryani      | 170000.0 | 3               
+Meals         | Pav Bhaji        | 166440.0 | 4               
+Meals         | Masala Dosa      | 165050.0 | 5               
+Meals         | Chole Bhature    | 155610.0 | 6               
+Meals         | Veg Fried Rice   | 121380.0 | 7               
+Meals         | Veg Noodles      | 104520.0 | 8               
+Meals         | Idli (2 pcs)     | 87630.0  | 9               
+Meals         | Poha             | 68625.0  | 10              
+Meals         | Upma             | 42400.0  | 11              
+Snacks        | French Fries     | 182120.0 | 1               
+Snacks        | Grilled Sandwich | 136400.0 | 2               
+Snacks        | Veg Sandwich     | 113365.0 | 3               
+Snacks        | Vada Pav         | 107520.0 | 4               
+Snacks        | Veg Puff         | 83125.0  | 5               
+Snacks        | Samosa           | 73290.0  | 6               
+Snacks        | Ice Cream        | 53375.0  | 7               
+Snacks        | Gulab Jamun      | 34380.0  | 8               
+
+### Q17. Daily revenue with 7-day moving average (window function on a view)
+order_date | revenue | moving_avg_7d
+-----------+---------+--------------
+2026-07-01 | 18970.0 | 18970.0      
+2026-07-02 | 20300.0 | 19635.0      
+2026-07-03 | 20800.0 | 20023.0      
+2026-07-04 | 12510.0 | 18145.0      
+2026-07-06 | 20705.0 | 18657.0      
+2026-07-07 | 22440.0 | 19288.0      
+2026-07-08 | 21745.0 | 19639.0      
+2026-07-09 | 19975.0 | 19782.0      
+2026-07-10 | 21010.0 | 19884.0      
+2026-07-11 | 9185.0  | 18224.0      
+
+### Q18. Month-on-month revenue growth (CTE + LAG)
+month   | revenue  | growth_pct
+--------+----------+-----------
+2026-07 | 523230.0 |           
+2026-08 | 498720.0 | -4.7      
+2026-09 | 534210.0 | 7.1       
+2026-10 | 553610.0 | 3.6       
+2026-11 | 550885.0 | -0.5      
+
+### Q19. Busiest weekday: average revenue per day of week (0 = Sunday)
+weekday   | avg_daily_revenue
+----------+------------------
+Monday    | 23331.0          
+Tuesday   | 22394.0          
+Wednesday | 22298.0          
+Friday    | 21277.0          
+Thursday  | 21166.0          
+Saturday  | 13051.0          
+
+### Q20. Best-selling item in each time slot (CTE + window)
+time_slot        | item_name   | units
+-----------------+-------------+------
+Breakfast (8-11) | Masala Dosa | 2733 
+Evening (15-18)  | Tea         | 925  
+Lunch (11-15)    | Tea         | 3114 
+
+### Q21. Insert a new order (total_amount is calculated automatically)
+order_id | quantity | unit_price | total_amount
+---------+----------+------------+-------------
+ORD99999 | 2        | 110.0      | 220.0       
+
+### Q22. Update: mark a menu item unavailable
+menu_id | item_name | available
+--------+-----------+----------
+M022    | Samosa    | 0        
+
+### Q24. Delete the test order
+orders_after_delete
+-------------------
+50000              
+
+### Constraint tests (every one must be REJECTED)
+PASS  Rating on a Cancelled order: rejected -> CHECK constraint failed: rating IS NULL OR status_id = 1
+PASS  Unknown menu item (foreign key): rejected -> FOREIGN KEY constraint failed
+PASS  Rating = 9 (CHECK): rejected -> CHECK constraint failed: rating BETWEEN 1 AND 5
+PASS  Duplicate order_id (primary key): rejected -> UNIQUE constraint failed: orders.order_id
+PASS  Trigger on unavailable item: rejected -> Item is not available on the menu

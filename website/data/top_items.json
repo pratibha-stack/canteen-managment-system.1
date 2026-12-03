@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Veg Thali",
+  "revenue": 196920.0,
+  "units": 2188
+ },
+ {
+  "name": "French Fries",
+  "revenue": 182120.0,
+  "units": 4553
+ },
+ {
+  "name": "Chicken Biryani",
+  "revenue": 179850.0,
+  "units": 1635
+ },
+ {
+  "name": "Veg Biryani",
+  "revenue": 170000.0,
+  "units": 2125
+ },
+ {
+  "name": "Pav Bhaji",
+  "revenue": 166440.0,
+  "units": 2774
+ },
+ {
+  "name": "Masala Dosa",
+  "revenue": 165050.0,
+  "units": 3301
+ },
+ {
+  "name": "Chole Bhature",
+  "revenue": 155610.0,
+  "units": 2223
+ },
+ {
+  "name": "Grilled Sandwich",
+  "revenue": 136400.0,
+  "units": 2728
+ },
+ {
+  "name": "Veg Fried Rice",
+  "revenue": 121380.0,
+  "units": 1734
+ },
+ {
+  "name": "Veg Sandwich",
+  "revenue": 113365.0,
+  "units": 3239
+ }
+]

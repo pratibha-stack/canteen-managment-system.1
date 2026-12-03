@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Canteen Management System</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-slate-50 text-slate-800" data-page="home">
+<div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+<section class="bg-gradient-to-r from-orange-500 to-amber-400 text-white rounded-2xl p-8">
+  <h1 class="text-3xl md:text-4xl font-bold">Canteen Management System</h1>
+  <p class="mt-3 max-w-2xl">One integrated project: a normalized <b>database (DBMS)</b>, a data <b>analysis (EDA)</b> of 50,000 orders, and this <b>website (FSD)</b> that presents both.</p>
+  <div class="mt-5 flex gap-3"><a href="database.html" class="bg-white text-orange-600 font-semibold px-4 py-2 rounded-lg">View Database</a>
+  <a href="analysis.html" class="bg-slate-900 px-4 py-2 rounded-lg">View Analysis</a></div>
+</section>
+<h2 class="text-2xl font-bold mt-10 mb-4">Key numbers</h2>
+<div id="kpis" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+<h2 class="text-2xl font-bold mt-10 mb-4">Problem statement</h2>
+<p>A college canteen records thousands of orders, menu items and stock entries, but in flat files. This makes it hard to avoid repeated data, track stock, or see which items, hours and payment modes drive sales. The project designs a proper database and analyses it to support better decisions.</p>
+<h2 class="text-2xl font-bold mt-10 mb-4">How the three subjects connect</h2>
+<div class="grid md:grid-cols-3 gap-4">
+  <div class="bg-white rounded-xl shadow p-5"><div class="text-orange-600 font-bold">1. DBMS</div><p class="text-sm mt-2">CSV files normalized to 3NF, loaded into 7 tables with keys, constraints, views and a trigger. 20 SQL queries answer business questions.</p></div>
+  <div class="bg-white rounded-xl shadow p-5"><div class="text-orange-600 font-bold">2. EDA</div><p class="text-sm mt-2">Python (pandas, matplotlib) reads the database and finds sales trends, peak hours, payment habits, ratings and stock risks.</p></div>
+  <div class="bg-white rounded-xl shadow p-5"><div class="text-orange-600 font-bold">3. FSD</div><p class="text-sm mt-2">This static site (HTML, Tailwind CSS, JavaScript) reads JSON exported from the database and shows tables, SQL and charts.</p></div>
+</div>
+<h2 class="text-2xl font-bold mt-10 mb-4">Tools used</h2>
+<p class="text-sm">SQLite · Python · pandas · Matplotlib / Seaborn · HTML5 · Tailwind CSS · JavaScript · Chart.js · Mermaid · GitHub Pages</p>
+
+</main>
+<div id="foot"></div>
+<script src="app.js"></script>
+</body></html>

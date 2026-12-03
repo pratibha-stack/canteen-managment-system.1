@@ -1,0 +1,14 @@
+[
+ {
+  "name": "UPI",
+  "orders": 24787
+ },
+ {
+  "name": "Cash",
+  "orders": 15691
+ },
+ {
+  "name": "Card",
+  "orders": 4433
+ }
+]

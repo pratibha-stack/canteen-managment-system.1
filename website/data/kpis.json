@@ -1,0 +1,9 @@
+{
+ "total_orders": 50000,
+ "completed": 44911,
+ "cancelled": 3088,
+ "pending": 2001,
+ "revenue": 2660655.0,
+ "avg_order": 59.24,
+ "avg_rating": 3.87
+}

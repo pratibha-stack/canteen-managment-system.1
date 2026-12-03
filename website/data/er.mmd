@@ -1,0 +1,56 @@
+erDiagram
+    CATEGORY     ||--o{ MENU      : "classifies"
+    MENU         ||--o{ ORDERS    : "is ordered in"
+    MENU         ||--o{ INVENTORY : "is stocked as"
+    SUPPLIER     ||--o{ INVENTORY : "supplies"
+    PAYMENT_MODE ||--o{ ORDERS    : "paid by"
+    ORDER_STATUS ||--o{ ORDERS    : "has"
+
+    CATEGORY {
+        int category_id PK
+        text category_name UK
+    }
+    SUPPLIER {
+        int supplier_id PK
+        text supplier_name UK
+    }
+    PAYMENT_MODE {
+        int payment_mode_id PK
+        text mode_name UK
+    }
+    ORDER_STATUS {
+        int status_id PK
+        text status_name UK
+    }
+    MENU {
+        text menu_id PK
+        text item_name UK
+        int category_id FK
+        real price
+        int is_veg
+        int available
+    }
+    INVENTORY {
+        text inventory_id PK
+        text menu_id FK
+        int supplier_id FK
+        text stock_date
+        int opening_stock
+        int quantity_sold
+        int wastage
+        int closing_stock
+        int reorder_level
+        real unit_cost
+    }
+    ORDERS {
+        text order_id PK
+        text order_date
+        text order_time
+        text menu_id FK
+        int quantity
+        real unit_price
+        real total_amount "generated"
+        int payment_mode_id FK
+        int status_id FK
+        int rating "NULL unless Completed"
+    }

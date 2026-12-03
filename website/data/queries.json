@@ -1,0 +1,1006 @@
+[
+ {
+  "title": "Q1. Overall KPIs",
+  "sql": "SELECT COUNT(*)                                   AS total_orders,\n       SUM(status_id = 1)                         AS completed_orders,\n       SUM(CASE WHEN status_id = 1 THEN total_amount END) AS total_revenue,\n       ROUND(AVG(CASE WHEN status_id = 1 THEN total_amount END), 2) AS avg_order_value,\n       ROUND(AVG(rating), 2)                      AS avg_rating\nFROM orders;",
+  "cols": [
+   "total_orders",
+   "completed_orders",
+   "total_revenue",
+   "avg_order_value",
+   "avg_rating"
+  ],
+  "rows": [
+   [
+    50000,
+    44911,
+    2660655.0,
+    59.24,
+    3.87
+   ]
+  ]
+ },
+ {
+  "title": "Q2. Orders by status, with percentage share",
+  "sql": "SELECT s.status_name,\n       COUNT(*) AS orders,\n       ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM orders), 1) AS pct\nFROM orders o JOIN order_status s ON s.status_id = o.status_id\nGROUP BY s.status_name\nORDER BY orders DESC;",
+  "cols": [
+   "status_name",
+   "orders",
+   "pct"
+  ],
+  "rows": [
+   [
+    "Completed",
+    44911,
+    89.8
+   ],
+   [
+    "Cancelled",
+    3088,
+    6.2
+   ],
+   [
+    "Pending",
+    2001,
+    4.0
+   ]
+  ]
+ },
+ {
+  "title": "Q3. Menu with category (JOIN), vegetarian items only",
+  "sql": "SELECT m.menu_id, m.item_name, c.category_name, m.price\nFROM menu m JOIN category c ON c.category_id = m.category_id\nWHERE m.is_veg = 1\nORDER BY c.category_name, m.price DESC\nLIMIT 10;",
+  "cols": [
+   "menu_id",
+   "item_name",
+   "category_name",
+   "price"
+  ],
+  "rows": [
+   [
+    "M003",
+    "Fruit Juice",
+    "Drinks",
+    45.0
+   ],
+   [
+    "M002",
+    "Cold Coffee",
+    "Drinks",
+    40.0
+   ],
+   [
+    "M005",
+    "Soft Drink",
+    "Drinks",
+    30.0
+   ],
+   [
+    "M004",
+    "Lime Soda",
+    "Drinks",
+    25.0
+   ],
+   [
+    "M001",
+    "Coffee",
+    "Drinks",
+    20.0
+   ],
+   [
+    "M006",
+    "Tea",
+    "Drinks",
+    10.0
+   ],
+   [
+    "M017",
+    "Veg Thali",
+    "Meals",
+    90.0
+   ],
+   [
+    "M014",
+    "Veg Biryani",
+    "Meals",
+    80.0
+   ],
+   [
+    "M008",
+    "Chole Bhature",
+    "Meals",
+    70.0
+   ],
+   [
+    "M015",
+    "Veg Fried Rice",
+    "Meals",
+    70.0
+   ]
+  ]
+ },
+ {
+  "title": "Q4. Top 10 items by revenue",
+  "sql": "SELECT m.item_name, c.category_name,\n       SUM(o.quantity)     AS units_sold,\n       SUM(o.total_amount) AS revenue\nFROM orders o\nJOIN menu m     ON m.menu_id     = o.menu_id\nJOIN category c ON c.category_id = m.category_id\nWHERE o.status_id = 1\nGROUP BY m.menu_id\nORDER BY revenue DESC\nLIMIT 10;",
+  "cols": [
+   "item_name",
+   "category_name",
+   "units_sold",
+   "revenue"
+  ],
+  "rows": [
+   [
+    "Veg Thali",
+    "Meals",
+    2188,
+    196920.0
+   ],
+   [
+    "French Fries",
+    "Snacks",
+    4553,
+    182120.0
+   ],
+   [
+    "Chicken Biryani",
+    "Meals",
+    1635,
+    179850.0
+   ],
+   [
+    "Veg Biryani",
+    "Meals",
+    2125,
+    170000.0
+   ],
+   [
+    "Pav Bhaji",
+    "Meals",
+    2774,
+    166440.0
+   ],
+   [
+    "Masala Dosa",
+    "Meals",
+    3301,
+    165050.0
+   ],
+   [
+    "Chole Bhature",
+    "Meals",
+    2223,
+    155610.0
+   ],
+   [
+    "Grilled Sandwich",
+    "Snacks",
+    2728,
+    136400.0
+   ],
+   [
+    "Veg Fried Rice",
+    "Meals",
+    1734,
+    121380.0
+   ],
+   [
+    "Veg Sandwich",
+    "Snacks",
+    3239,
+    113365.0
+   ]
+  ]
+ },
+ {
+  "title": "Q5. Category-wise revenue, units and average rating",
+  "sql": "SELECT c.category_name,\n       COUNT(*)                    AS orders,\n       SUM(o.quantity)             AS units,\n       SUM(o.total_amount)         AS revenue,\n       ROUND(AVG(o.rating), 2)     AS avg_rating\nFROM orders o\nJOIN menu m     ON m.menu_id     = o.menu_id\nJOIN category c ON c.category_id = m.category_id\nWHERE o.status_id = 1\nGROUP BY c.category_name\nORDER BY revenue DESC;",
+  "cols": [
+   "category_name",
+   "orders",
+   "units",
+   "revenue",
+   "avg_rating"
+  ],
+  "rows": [
+   [
+    "Meals",
+    16121,
+    24950,
+    1458425.0,
+    3.88
+   ],
+   [
+    "Snacks",
+    17388,
+    26778,
+    783575.0,
+    3.86
+   ],
+   [
+    "Drinks",
+    11402,
+    17541,
+    418655.0,
+    3.87
+   ]
+  ]
+ },
+ {
+  "title": "Q6. Monthly revenue",
+  "sql": "SELECT substr(order_date, 1, 7) AS month,\n       COUNT(*)                 AS completed_orders,\n       SUM(total_amount)        AS revenue\nFROM orders\nWHERE status_id = 1\nGROUP BY month\nORDER BY month;",
+  "cols": [
+   "month",
+   "completed_orders",
+   "revenue"
+  ],
+  "rows": [
+   [
+    "2026-07",
+    8636,
+    523230.0
+   ],
+   [
+    "2026-08",
+    8468,
+    498720.0
+   ],
+   [
+    "2026-09",
+    9115,
+    534210.0
+   ],
+   [
+    "2026-10",
+    9335,
+    553610.0
+   ],
+   [
+    "2026-11",
+    9357,
+    550885.0
+   ]
+  ]
+ },
+ {
+  "title": "Q7. Peak hours: orders and revenue per hour of the day",
+  "sql": "SELECT CAST(substr(order_time, 1, 2) AS INTEGER) AS hour,\n       COUNT(*)          AS orders,\n       SUM(total_amount) AS revenue\nFROM orders\nWHERE status_id = 1\nGROUP BY hour\nORDER BY orders DESC;",
+  "cols": [
+   "hour",
+   "orders",
+   "revenue"
+  ],
+  "rows": [
+   [
+    13,
+    8754,
+    564405.0
+   ],
+   [
+    12,
+    8276,
+    537320.0
+   ],
+   [
+    8,
+    5384,
+    278670.0
+   ],
+   [
+    9,
+    4801,
+    242325.0
+   ],
+   [
+    14,
+    3896,
+    236635.0
+   ],
+   [
+    10,
+    3843,
+    199550.0
+   ],
+   [
+    11,
+    3271,
+    195290.0
+   ],
+   [
+    15,
+    2394,
+    146830.0
+   ],
+   [
+    16,
+    2344,
+    141655.0
+   ],
+   [
+    17,
+    1948,
+    117975.0
+   ]
+  ]
+ },
+ {
+  "title": "Q8. Revenue by payment mode",
+  "sql": "SELECT pm.mode_name,\n       COUNT(*)                        AS orders,\n       SUM(o.total_amount)             AS revenue,\n       ROUND(AVG(o.total_amount), 2)   AS avg_bill\nFROM orders o JOIN payment_mode pm ON pm.payment_mode_id = o.payment_mode_id\nWHERE o.status_id = 1\nGROUP BY pm.mode_name\nORDER BY orders DESC;",
+  "cols": [
+   "mode_name",
+   "orders",
+   "revenue",
+   "avg_bill"
+  ],
+  "rows": [
+   [
+    "UPI",
+    24787,
+    1468340.0,
+    59.24
+   ],
+   [
+    "Cash",
+    15691,
+    928600.0,
+    59.18
+   ],
+   [
+    "Card",
+    4433,
+    263715.0,
+    59.49
+   ]
+  ]
+ },
+ {
+  "title": "Q9. Cancellation rate by category (GROUP BY + conditional aggregation)",
+  "sql": "SELECT c.category_name,\n       COUNT(*)                                          AS orders,\n       SUM(o.status_id = 2)                              AS cancelled,\n       ROUND(100.0 * SUM(o.status_id = 2) / COUNT(*), 2) AS cancel_pct\nFROM orders o\nJOIN menu m     ON m.menu_id     = o.menu_id\nJOIN category c ON c.category_id = m.category_id\nGROUP BY c.category_name\nORDER BY cancel_pct DESC;",
+  "cols": [
+   "category_name",
+   "orders",
+   "cancelled",
+   "cancel_pct"
+  ],
+  "rows": [
+   [
+    "Drinks",
+    12705,
+    804,
+    6.33
+   ],
+   [
+    "Snacks",
+    19358,
+    1212,
+    6.26
+   ],
+   [
+    "Meals",
+    17937,
+    1072,
+    5.98
+   ]
+  ]
+ },
+ {
+  "title": "Q10. Best rated items with at least 100 reviews (HAVING)",
+  "sql": "SELECT m.item_name,\n       COUNT(o.rating)         AS reviews,\n       ROUND(AVG(o.rating), 2) AS avg_rating\nFROM orders o JOIN menu m ON m.menu_id = o.menu_id\nGROUP BY m.menu_id\nHAVING COUNT(o.rating) >= 100\nORDER BY avg_rating DESC\nLIMIT 5;",
+  "cols": [
+   "item_name",
+   "reviews",
+   "avg_rating"
+  ],
+  "rows": [
+   [
+    "Soft Drink",
+    1866,
+    3.91
+   ],
+   [
+    "Upma",
+    1105,
+    3.91
+   ],
+   [
+    "Veg Noodles",
+    1067,
+    3.9
+   ],
+   [
+    "Veg Thali",
+    1421,
+    3.9
+   ],
+   [
+    "Tea",
+    3515,
+    3.89
+   ]
+  ]
+ },
+ {
+  "title": "Q11. Items rated below the overall average rating (subquery)",
+  "sql": "SELECT m.item_name, ROUND(AVG(o.rating), 3) AS avg_rating\nFROM orders o JOIN menu m ON m.menu_id = o.menu_id\nGROUP BY m.menu_id\nHAVING AVG(o.rating) < (SELECT AVG(rating) FROM orders)\nORDER BY avg_rating;",
+  "cols": [
+   "item_name",
+   "avg_rating"
+  ],
+  "rows": [
+   [
+    "Cold Coffee",
+    3.828
+   ],
+   [
+    "French Fries",
+    3.828
+   ],
+   [
+    "Gulab Jamun",
+    3.837
+   ],
+   [
+    "Ice Cream",
+    3.841
+   ],
+   [
+    "Lime Soda",
+    3.843
+   ],
+   [
+    "Veg Fried Rice",
+    3.843
+   ],
+   [
+    "Veg Biryani",
+    3.849
+   ],
+   [
+    "Fruit Juice",
+    3.859
+   ],
+   [
+    "Grilled Sandwich",
+    3.859
+   ],
+   [
+    "Vada Pav",
+    3.866
+   ],
+   [
+    "Coffee",
+    3.869
+   ],
+   [
+    "Idli (2 pcs)",
+    3.869
+   ]
+  ]
+ },
+ {
+  "title": "Q12. Items that need reordering, with supplier (uses view)",
+  "sql": "SELECT item_name, category_name, closing_stock, reorder_level, supplier_name\nFROM vw_stock_status\nWHERE stock_status = 'Reorder'\nORDER BY closing_stock;",
+  "cols": [
+   "item_name",
+   "category_name",
+   "closing_stock",
+   "reorder_level",
+   "supplier_name"
+  ],
+  "rows": [
+   [
+    "Poha",
+    "Meals",
+    6,
+    21,
+    "Annapurna Traders"
+   ],
+   [
+    "Veg Sandwich",
+    "Snacks",
+    8,
+    23,
+    "City Bakery"
+   ],
+   [
+    "Chicken Biryani",
+    "Meals",
+    9,
+    22,
+    "Annapurna Traders"
+   ],
+   [
+    "French Fries",
+    "Snacks",
+    11,
+    15,
+    "City Bakery"
+   ],
+   [
+    "Coffee",
+    "Drinks",
+    12,
+    15,
+    "Cool Drinks Agency"
+   ],
+   [
+    "Upma",
+    "Meals",
+    12,
+    24,
+    "Annapurna Traders"
+   ],
+   [
+    "Samosa",
+    "Snacks",
+    12,
+    22,
+    "City Bakery"
+   ],
+   [
+    "Veg Fried Rice",
+    "Meals",
+    14,
+    15,
+    "Annapurna Traders"
+   ],
+   [
+    "Masala Dosa",
+    "Meals",
+    15,
+    22,
+    "Annapurna Traders"
+   ],
+   [
+    "Pav Bhaji",
+    "Meals",
+    16,
+    21,
+    "Annapurna Traders"
+   ],
+   [
+    "Ice Cream",
+    "Snacks",
+    20,
+    21,
+    "City Bakery"
+   ],
+   [
+    "Fruit Juice",
+    "Drinks",
+    21,
+    21,
+    "Cool Drinks Agency"
+   ]
+  ]
+ },
+ {
+  "title": "Q13. Supplier-wise summary of items to reorder",
+  "sql": "SELECT supplier_name,\n       COUNT(*)                      AS items,\n       SUM(stock_status = 'Reorder') AS need_reorder\nFROM vw_stock_status\nGROUP BY supplier_name\nORDER BY need_reorder DESC;",
+  "cols": [
+   "supplier_name",
+   "items",
+   "need_reorder"
+  ],
+  "rows": [
+   [
+    "Annapurna Traders",
+    11,
+    6
+   ],
+   [
+    "City Bakery",
+    8,
+    4
+   ],
+   [
+    "Cool Drinks Agency",
+    6,
+    2
+   ]
+  ]
+ },
+ {
+  "title": "Q14. Estimated profit per item = (price - unit_cost) x units sold (uses view)",
+  "sql": "SELECT item_name, category_name, units_sold, revenue, est_profit,\n       ROUND(100.0 * est_profit / revenue, 1) AS margin_pct\nFROM vw_item_performance\nORDER BY est_profit DESC\nLIMIT 10;",
+  "cols": [
+   "item_name",
+   "category_name",
+   "units_sold",
+   "revenue",
+   "est_profit",
+   "margin_pct"
+  ],
+  "rows": [
+   [
+    "French Fries",
+    "Snacks",
+    4553,
+    182120.0,
+    98117.15,
+    53.9
+   ],
+   [
+    "Pav Bhaji",
+    "Meals",
+    2774,
+    166440.0,
+    71208.58,
+    42.8
+   ],
+   [
+    "Veg Thali",
+    "Meals",
+    2188,
+    196920.0,
+    70913.08,
+    36.0
+   ],
+   [
+    "Chicken Biryani",
+    "Meals",
+    1635,
+    179850.0,
+    67427.4,
+    37.5
+   ],
+   [
+    "Grilled Sandwich",
+    "Snacks",
+    2728,
+    136400.0,
+    67163.36,
+    49.2
+   ],
+   [
+    "Chole Bhature",
+    "Meals",
+    2223,
+    155610.0,
+    65934.18,
+    42.4
+   ],
+   [
+    "Masala Dosa",
+    "Meals",
+    3301,
+    165050.0,
+    61398.6,
+    37.2
+   ],
+   [
+    "Veg Biryani",
+    "Meals",
+    2125,
+    170000.0,
+    60392.5,
+    35.5
+   ],
+   [
+    "Veg Sandwich",
+    "Snacks",
+    3239,
+    113365.0,
+    58982.19,
+    52.0
+   ],
+   [
+    "Veg Noodles",
+    "Meals",
+    1608,
+    104520.0,
+    46841.04,
+    44.8
+   ]
+  ]
+ },
+ {
+  "title": "Q15. Wastage cost per item (what the canteen lost on the stock-date)",
+  "sql": "SELECT m.item_name, i.wastage, ROUND(i.wastage * i.unit_cost, 2) AS wastage_cost\nFROM inventory i JOIN menu m ON m.menu_id = i.menu_id\nWHERE i.wastage > 0\nORDER BY wastage_cost DESC;",
+  "cols": [
+   "item_name",
+   "wastage",
+   "wastage_cost"
+  ],
+  "rows": [
+   [
+    "Chicken Biryani",
+    3,
+    206.28
+   ],
+   [
+    "Veg Thali",
+    3,
+    172.77
+   ],
+   [
+    "Veg Fried Rice",
+    3,
+    136.41
+   ],
+   [
+    "Masala Dosa",
+    3,
+    94.2
+   ],
+   [
+    "Chole Bhature",
+    2,
+    80.68
+   ],
+   [
+    "Pav Bhaji",
+    2,
+    68.66
+   ],
+   [
+    "Soft Drink",
+    3,
+    57.75
+   ],
+   [
+    "Veg Biryani",
+    1,
+    51.58
+   ],
+   [
+    "Fruit Juice",
+    2,
+    46.44
+   ],
+   [
+    "Gulab Jamun",
+    2,
+    38.7
+   ],
+   [
+    "Upma",
+    2,
+    31.48
+   ],
+   [
+    "Samosa",
+    3,
+    26.1
+   ]
+  ]
+ },
+ {
+  "title": "Q16. Rank items inside each category by revenue (window function)",
+  "sql": "SELECT category_name, item_name, revenue,\n       RANK() OVER (PARTITION BY category_name ORDER BY revenue DESC) AS rank_in_category\nFROM vw_item_performance\nORDER BY category_name, rank_in_category;",
+  "cols": [
+   "category_name",
+   "item_name",
+   "revenue",
+   "rank_in_category"
+  ],
+  "rows": [
+   [
+    "Drinks",
+    "Cold Coffee",
+    88600.0,
+    1
+   ],
+   [
+    "Drinks",
+    "Soft Drink",
+    87270.0,
+    2
+   ],
+   [
+    "Drinks",
+    "Fruit Juice",
+    68040.0,
+    3
+   ],
+   [
+    "Drinks",
+    "Coffee",
+    67760.0,
+    4
+   ],
+   [
+    "Drinks",
+    "Tea",
+    53960.0,
+    5
+   ],
+   [
+    "Drinks",
+    "Lime Soda",
+    53025.0,
+    6
+   ],
+   [
+    "Meals",
+    "Veg Thali",
+    196920.0,
+    1
+   ],
+   [
+    "Meals",
+    "Chicken Biryani",
+    179850.0,
+    2
+   ],
+   [
+    "Meals",
+    "Veg Biryani",
+    170000.0,
+    3
+   ],
+   [
+    "Meals",
+    "Pav Bhaji",
+    166440.0,
+    4
+   ],
+   [
+    "Meals",
+    "Masala Dosa",
+    165050.0,
+    5
+   ],
+   [
+    "Meals",
+    "Chole Bhature",
+    155610.0,
+    6
+   ]
+  ]
+ },
+ {
+  "title": "Q17. Daily revenue with 7-day moving average (window function on a view)",
+  "sql": "SELECT order_date, revenue,\n       ROUND(AVG(revenue) OVER (ORDER BY order_date\n             ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 0) AS moving_avg_7d\nFROM vw_daily_sales\nORDER BY order_date\nLIMIT 10;",
+  "cols": [
+   "order_date",
+   "revenue",
+   "moving_avg_7d"
+  ],
+  "rows": [
+   [
+    "2026-07-01",
+    18970.0,
+    18970.0
+   ],
+   [
+    "2026-07-02",
+    20300.0,
+    19635.0
+   ],
+   [
+    "2026-07-03",
+    20800.0,
+    20023.0
+   ],
+   [
+    "2026-07-04",
+    12510.0,
+    18145.0
+   ],
+   [
+    "2026-07-06",
+    20705.0,
+    18657.0
+   ],
+   [
+    "2026-07-07",
+    22440.0,
+    19288.0
+   ],
+   [
+    "2026-07-08",
+    21745.0,
+    19639.0
+   ],
+   [
+    "2026-07-09",
+    19975.0,
+    19782.0
+   ],
+   [
+    "2026-07-10",
+    21010.0,
+    19884.0
+   ],
+   [
+    "2026-07-11",
+    9185.0,
+    18224.0
+   ]
+  ]
+ },
+ {
+  "title": "Q18. Month-on-month revenue growth (CTE + LAG)",
+  "sql": "WITH monthly AS (\n    SELECT substr(order_date, 1, 7) AS month, SUM(total_amount) AS revenue\n    FROM orders WHERE status_id = 1 GROUP BY month\n)\nSELECT month, revenue,\n       ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))\n             / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct\nFROM monthly\nORDER BY month;",
+  "cols": [
+   "month",
+   "revenue",
+   "growth_pct"
+  ],
+  "rows": [
+   [
+    "2026-07",
+    523230.0,
+    null
+   ],
+   [
+    "2026-08",
+    498720.0,
+    -4.7
+   ],
+   [
+    "2026-09",
+    534210.0,
+    7.1
+   ],
+   [
+    "2026-10",
+    553610.0,
+    3.6
+   ],
+   [
+    "2026-11",
+    550885.0,
+    -0.5
+   ]
+  ]
+ },
+ {
+  "title": "Q19. Busiest weekday: average revenue per day of week (0 = Sunday)",
+  "sql": "SELECT CASE strftime('%w', order_date)\n            WHEN '0' THEN 'Sunday'    WHEN '1' THEN 'Monday'\n            WHEN '2' THEN 'Tuesday'   WHEN '3' THEN 'Wednesday'\n            WHEN '4' THEN 'Thursday'  WHEN '5' THEN 'Friday'\n            ELSE 'Saturday' END AS weekday,\n       ROUND(AVG(revenue), 0) AS avg_daily_revenue\nFROM vw_daily_sales\nGROUP BY strftime('%w', order_date)\nORDER BY avg_daily_revenue DESC;",
+  "cols": [
+   "weekday",
+   "avg_daily_revenue"
+  ],
+  "rows": [
+   [
+    "Monday",
+    23331.0
+   ],
+   [
+    "Tuesday",
+    22394.0
+   ],
+   [
+    "Wednesday",
+    22298.0
+   ],
+   [
+    "Friday",
+    21277.0
+   ],
+   [
+    "Thursday",
+    21166.0
+   ],
+   [
+    "Saturday",
+    13051.0
+   ]
+  ]
+ },
+ {
+  "title": "Q20. Best-selling item in each time slot (CTE + window)",
+  "sql": "WITH slot_sales AS (\n    SELECT CASE WHEN h < 11 THEN 'Breakfast (8-11)'\n                WHEN h < 15 THEN 'Lunch (11-15)'\n                ELSE 'Evening (15-18)' END AS time_slot,\n           item_name, SUM(quantity) AS units\n    FROM (SELECT CAST(substr(order_time,1,2) AS INTEGER) AS h, m.item_name, o.quantity\n          FROM orders o JOIN menu m ON m.menu_id = o.menu_id\n          WHERE o.status_id = 1)\n    GROUP BY time_slot, item_name\n), ranked AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY time_slot ORDER BY units DESC) AS rn\n    FROM slot_sales\n)\nSELECT time_slot, item_name, units FROM ranked WHERE rn = 1;",
+  "cols": [
+   "time_slot",
+   "item_name",
+   "units"
+  ],
+  "rows": [
+   [
+    "Breakfast (8-11)",
+    "Masala Dosa",
+    2733
+   ],
+   [
+    "Evening (15-18)",
+    "Tea",
+    925
+   ],
+   [
+    "Lunch (11-15)",
+    "Tea",
+    3114
+   ]
+  ]
+ }
+]

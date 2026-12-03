@@ -1,0 +1,26 @@
+menu_id,item_name,category,price,is_veg,available
+M001,Coffee,Drinks,20,Yes,Yes
+M002,Cold Coffee,Drinks,40,Yes,Yes
+M003,Fruit Juice,Drinks,45,Yes,Yes
+M004,Lime Soda,Drinks,25,Yes,Yes
+M005,Soft Drink,Drinks,30,Yes,Yes
+M006,Tea,Drinks,10,Yes,Yes
+M007,Chicken Biryani,Meals,110,No,Yes
+M008,Chole Bhature,Meals,70,Yes,Yes
+M009,Idli (2 pcs),Meals,30,Yes,Yes
+M010,Masala Dosa,Meals,50,Yes,Yes
+M011,Pav Bhaji,Meals,60,Yes,Yes
+M012,Poha,Meals,25,Yes,Yes
+M013,Upma,Meals,25,Yes,Yes
+M014,Veg Biryani,Meals,80,Yes,Yes
+M015,Veg Fried Rice,Meals,70,Yes,Yes
+M016,Veg Noodles,Meals,65,Yes,Yes
+M017,Veg Thali,Meals,90,Yes,Yes
+M018,French Fries,Snacks,40,Yes,Yes
+M019,Grilled Sandwich,Snacks,50,Yes,Yes
+M020,Gulab Jamun,Snacks,30,Yes,Yes
+M021,Ice Cream,Snacks,35,Yes,Yes
+M022,Samosa,Snacks,15,Yes,Yes
+M023,Vada Pav,Snacks,20,Yes,Yes
+M024,Veg Puff,Snacks,25,Yes,Yes
+M025,Veg Sandwich,Snacks,35,Yes,Yes

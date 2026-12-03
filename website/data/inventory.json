@@ -1,0 +1,202 @@
+[
+ {
+  "item_name": "Chicken Biryani",
+  "category": "Meals",
+  "closing_stock": 9,
+  "reorder_level": 22,
+  "supplier": "Annapurna Traders",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Chole Bhature",
+  "category": "Meals",
+  "closing_stock": 23,
+  "reorder_level": 22,
+  "supplier": "Annapurna Traders",
+  "status": "OK"
+ },
+ {
+  "item_name": "Coffee",
+  "category": "Drinks",
+  "closing_stock": 12,
+  "reorder_level": 15,
+  "supplier": "Cool Drinks Agency",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Cold Coffee",
+  "category": "Drinks",
+  "closing_stock": 17,
+  "reorder_level": 14,
+  "supplier": "Cool Drinks Agency",
+  "status": "OK"
+ },
+ {
+  "item_name": "French Fries",
+  "category": "Snacks",
+  "closing_stock": 11,
+  "reorder_level": 15,
+  "supplier": "City Bakery",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Fruit Juice",
+  "category": "Drinks",
+  "closing_stock": 21,
+  "reorder_level": 21,
+  "supplier": "Cool Drinks Agency",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Grilled Sandwich",
+  "category": "Snacks",
+  "closing_stock": 29,
+  "reorder_level": 15,
+  "supplier": "City Bakery",
+  "status": "OK"
+ },
+ {
+  "item_name": "Gulab Jamun",
+  "category": "Snacks",
+  "closing_stock": 17,
+  "reorder_level": 14,
+  "supplier": "City Bakery",
+  "status": "OK"
+ },
+ {
+  "item_name": "Ice Cream",
+  "category": "Snacks",
+  "closing_stock": 20,
+  "reorder_level": 21,
+  "supplier": "City Bakery",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Idli (2 pcs)",
+  "category": "Meals",
+  "closing_stock": 39,
+  "reorder_level": 16,
+  "supplier": "Annapurna Traders",
+  "status": "OK"
+ },
+ {
+  "item_name": "Lime Soda",
+  "category": "Drinks",
+  "closing_stock": 36,
+  "reorder_level": 24,
+  "supplier": "Cool Drinks Agency",
+  "status": "OK"
+ },
+ {
+  "item_name": "Masala Dosa",
+  "category": "Meals",
+  "closing_stock": 15,
+  "reorder_level": 22,
+  "supplier": "Annapurna Traders",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Pav Bhaji",
+  "category": "Meals",
+  "closing_stock": 16,
+  "reorder_level": 21,
+  "supplier": "Annapurna Traders",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Poha",
+  "category": "Meals",
+  "closing_stock": 6,
+  "reorder_level": 21,
+  "supplier": "Annapurna Traders",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Samosa",
+  "category": "Snacks",
+  "closing_stock": 12,
+  "reorder_level": 22,
+  "supplier": "City Bakery",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Soft Drink",
+  "category": "Drinks",
+  "closing_stock": 20,
+  "reorder_level": 15,
+  "supplier": "Cool Drinks Agency",
+  "status": "OK"
+ },
+ {
+  "item_name": "Tea",
+  "category": "Drinks",
+  "closing_stock": 20,
+  "reorder_level": 16,
+  "supplier": "Cool Drinks Agency",
+  "status": "OK"
+ },
+ {
+  "item_name": "Upma",
+  "category": "Meals",
+  "closing_stock": 12,
+  "reorder_level": 24,
+  "supplier": "Annapurna Traders",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Vada Pav",
+  "category": "Snacks",
+  "closing_stock": 29,
+  "reorder_level": 22,
+  "supplier": "City Bakery",
+  "status": "OK"
+ },
+ {
+  "item_name": "Veg Biryani",
+  "category": "Meals",
+  "closing_stock": 32,
+  "reorder_level": 13,
+  "supplier": "Annapurna Traders",
+  "status": "OK"
+ },
+ {
+  "item_name": "Veg Fried Rice",
+  "category": "Meals",
+  "closing_stock": 14,
+  "reorder_level": 15,
+  "supplier": "Annapurna Traders",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Veg Noodles",
+  "category": "Meals",
+  "closing_stock": 19,
+  "reorder_level": 14,
+  "supplier": "Annapurna Traders",
+  "status": "OK"
+ },
+ {
+  "item_name": "Veg Puff",
+  "category": "Snacks",
+  "closing_stock": 14,
+  "reorder_level": 10,
+  "supplier": "City Bakery",
+  "status": "OK"
+ },
+ {
+  "item_name": "Veg Sandwich",
+  "category": "Snacks",
+  "closing_stock": 8,
+  "reorder_level": 23,
+  "supplier": "City Bakery",
+  "status": "Reorder"
+ },
+ {
+  "item_name": "Veg Thali",
+  "category": "Meals",
+  "closing_stock": 20,
+  "reorder_level": 18,
+  "supplier": "Annapurna Traders",
+  "status": "OK"
+ }
+]

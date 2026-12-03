@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis | Canteen Management System</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800" data-page="analysis">
+<div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+<h1 class="text-3xl font-bold">Analysis (EDA)</h1>
+<p class="mt-2">All figures use completed orders unless stated. Data comes from the database through the SQL queries.</p>
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+  <div class="bg-white rounded-xl shadow p-4"><h3 class="font-semibold mb-2">Monthly revenue</h3><canvas id="c_month"></canvas></div>
+  <div class="bg-white rounded-xl shadow p-4"><h3 class="font-semibold mb-2">Orders by hour of day</h3><canvas id="c_hour"></canvas></div>
+  <div class="bg-white rounded-xl shadow p-4"><h3 class="font-semibold mb-2">Top 10 items by revenue</h3><canvas id="c_top"></canvas></div>
+  <div class="bg-white rounded-xl shadow p-4"><h3 class="font-semibold mb-2">Average daily revenue by weekday</h3><canvas id="c_day"></canvas></div>
+  <div class="bg-white rounded-xl shadow p-4"><h3 class="font-semibold mb-2">Revenue by category</h3><canvas id="c_cat"></canvas></div>
+  <div class="bg-white rounded-xl shadow p-4"><h3 class="font-semibold mb-2">Orders by payment mode</h3><canvas id="c_pay"></canvas></div>
+  <div class="bg-white rounded-xl shadow p-4"><h3 class="font-semibold mb-2">Rating distribution</h3><canvas id="c_rate"></canvas></div>
+</div>
+<h2 class="text-2xl font-bold mt-10 mb-4">Key insights</h2>
+<ul class="list-disc pl-6 space-y-2">
+  <li><b>Lunch rush:</b> 12:00 to 13:59 brings about 38% of all completed orders, so staffing and cooking should peak then. A smaller peak appears at 8:00 to 9:00.</li>
+  <li><b>Meals earn the most:</b> Meals give about 55% of revenue (₹14.6 lakh of ₹26.6 lakh). Veg Thali earns the most, and French Fries is the top-earning snack.</li>
+  <li><b>Digital payments lead:</b> UPI is about 55% of completed orders, Cash 35% and Card 10%. Average bill is similar for all modes.</li>
+  <li><b>Weekly pattern:</b> Monday is the busiest day and Saturday earns far less than weekdays. There are no Sunday orders.</li>
+  <li><b>Order quality:</b> 6.2% of orders are cancelled and 4.0% are pending. Ratings average 3.87 out of 5 and are similar across items.</li>
+  <li><b>Stock risk:</b> 12 of 25 items were at or below the reorder level on 30 Nov, including Poha, Chicken Biryani and Veg Sandwich.</li>
+</ul>
+<h2 class="text-2xl font-bold mt-10 mb-4">Recommendations</h2>
+<ul class="list-disc pl-6 space-y-2">
+  <li>Prepare lunch items and add counters before 12:00; reorder fast-selling items early.</li>
+  <li>Promote Saturday combos to raise low-day sales.</li>
+  <li>Find out why 1 in 16 orders is cancelled and clear pending orders faster.</li>
+</ul>
+
+</main>
+<div id="foot"></div>
+<script src="app.js"></script>
+</body></html>

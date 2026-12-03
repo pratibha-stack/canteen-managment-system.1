@@ -1,0 +1,26 @@
+inventory_id,menu_id,item_name,category,stock_date,opening_stock,quantity_sold,wastage,closing_stock,reorder_level,unit_cost,supplier,stock_status
+INV001,M001,Coffee,Drinks,2026-11-30,50,36,2,12,15,9.83,Cool Drinks Agency,Reorder
+INV002,M002,Cold Coffee,Drinks,2026-11-30,32,15,0,17,14,24.72,Cool Drinks Agency,OK
+INV003,M003,Fruit Juice,Drinks,2026-11-30,31,8,2,21,21,23.22,Cool Drinks Agency,Reorder
+INV004,M004,Lime Soda,Drinks,2026-11-30,66,30,0,36,24,12.81,Cool Drinks Agency,OK
+INV005,M005,Soft Drink,Drinks,2026-11-30,51,28,3,20,15,19.25,Cool Drinks Agency,OK
+INV006,M006,Tea,Drinks,2026-11-30,71,49,2,20,16,5.62,Cool Drinks Agency,OK
+INV007,M007,Chicken Biryani,Meals,2026-11-30,30,18,3,9,22,68.76,Annapurna Traders,Reorder
+INV008,M008,Chole Bhature,Meals,2026-11-30,43,18,2,23,22,40.34,Annapurna Traders,OK
+INV009,M009,Idli (2 pcs),Meals,2026-11-30,61,22,0,39,16,15.39,Annapurna Traders,OK
+INV010,M010,Masala Dosa,Meals,2026-11-30,43,25,3,15,22,31.4,Annapurna Traders,Reorder
+INV011,M011,Pav Bhaji,Meals,2026-11-30,37,19,2,16,21,34.33,Annapurna Traders,Reorder
+INV012,M012,Poha,Meals,2026-11-30,35,29,0,6,21,11.59,Annapurna Traders,Reorder
+INV013,M013,Upma,Meals,2026-11-30,24,10,2,12,24,15.74,Annapurna Traders,Reorder
+INV014,M014,Veg Biryani,Meals,2026-11-30,50,17,1,32,13,51.58,Annapurna Traders,OK
+INV015,M015,Veg Fried Rice,Meals,2026-11-30,33,16,3,14,15,45.47,Annapurna Traders,Reorder
+INV016,M016,Veg Noodles,Meals,2026-11-30,30,11,0,19,14,35.87,Annapurna Traders,OK
+INV017,M017,Veg Thali,Meals,2026-11-30,46,23,3,20,18,57.59,Annapurna Traders,OK
+INV018,M018,French Fries,Snacks,2026-11-30,42,31,0,11,15,18.45,City Bakery,Reorder
+INV019,M019,Grilled Sandwich,Snacks,2026-11-30,60,31,0,29,15,25.38,City Bakery,OK
+INV020,M020,Gulab Jamun,Snacks,2026-11-30,25,6,2,17,14,19.35,City Bakery,OK
+INV021,M021,Ice Cream,Snacks,2026-11-30,35,15,0,20,21,16.51,City Bakery,Reorder
+INV022,M022,Samosa,Snacks,2026-11-30,49,34,3,12,22,8.7,City Bakery,Reorder
+INV023,M023,Vada Pav,Snacks,2026-11-30,78,48,1,29,22,11.62,City Bakery,OK
+INV024,M024,Veg Puff,Snacks,2026-11-30,33,19,0,14,10,11.46,City Bakery,OK
+INV025,M025,Veg Sandwich,Snacks,2026-11-30,50,41,1,8,23,16.79,City Bakery,Reorder
